@@ -3,6 +3,10 @@ repos:
      rev: v6.0.0
      hooks:
        - id: trailing-whitespace
+         # config/git/ignore holds literal CR bytes: the macOS custom-icon
+         # file is named "Icon\r", so the pattern needs them. Both hooks
+         # strip CRs and silently break the rule.
+         exclude: ^config/git/ignore$
        - id: end-of-file-fixer
        - id: check-shebang-scripts-are-executable
        - id: check-json
@@ -12,6 +16,10 @@ repos:
        - id: check-merge-conflict
        - id: detect-private-key
        - id: mixed-line-ending
+         # config/git/ignore holds literal CR bytes: the macOS custom-icon
+         # file is named "Icon\r", so the pattern needs them. Both hooks
+         # strip CRs and silently break the rule.
+         exclude: ^config/git/ignore$
    - repo: https://github.com/gitleaks/gitleaks
      rev: v8.30.0
      hooks:

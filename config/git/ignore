@@ -16,7 +16,9 @@
 .TemporaryItems
 .Trashes
 .VolumeIcon.icns
-Icon?
+# macOS custom-icon file is named Icon\r; the two CRs below are literal bytes.
+# Not "Icon?": on a case-insensitive disk that also ignores icons/ folders.
+Icon
 
 # Windows metadata occasionally introduced on shared repos
 Thumbs.db
@@ -125,3 +127,5 @@ temp/
 .cursor/
 .continue/
 .aider*
+
+**/.claude/settings.local.json
