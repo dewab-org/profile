@@ -79,7 +79,7 @@ trap 'rm -rf "$workdir"' EXIT
 # "<kind>\t<detail>" for the report loop. Always returns 0 so a failure in a
 # background job never trips the caller's set -e.
 pull_one() {
-  local r=$1 out=$2 lines gitdir behind ahead old new
+  local r=$1 out=$2 lines gitdir behind ahead old new branch
   if [[ -z "$(git -C "$r" remote 2>/dev/null)" ]]; then
     printf 'none\t\n' > "$out"; return 0
   fi
@@ -90,7 +90,17 @@ pull_one() {
     printf 'detached\t\n' > "$out"; return 0
   fi
   if ! git -C "$r" rev-parse --abbrev-ref '@{upstream}' >/dev/null 2>&1; then
-    printf 'noupstream\t\n' > "$out"; return 0
+    # No upstream is two different situations. If origin already carries a
+    # branch of this name the tracking link is merely unset, which is a
+    # fixable misconfiguration; otherwise the branch was never pushed and
+    # there is genuinely nothing to pull.
+    branch=$(git -C "$r" symbolic-ref --short -q HEAD || true)
+    if [[ -n "$branch" ]] && git -C "$r" show-ref --verify -q "refs/remotes/origin/${branch}"; then
+      printf 'notracking\t%s\n' "$branch" > "$out"
+    else
+      printf 'localonly\t%s\n' "$branch" > "$out"
+    fi
+    return 0
   fi
   gitdir=$(git -C "$r" rev-parse --git-dir)
   [[ "$gitdir" == /* ]] || gitdir="$r/$gitdir"
@@ -139,17 +149,18 @@ for r in "${repos[@]}"; do
   IFS=$'\t' read -r kind detail < "$workdir/$i" || true
   i=$(( i + 1 ))
   case "$kind" in
-    none)       printf "%s\n" "${C_DIM}no remote${C_RESET}" ;;
+    none)       printf "%s%s\n" "$G_PAD" "${C_DIM}no remote${C_RESET}" ;;
     fail)       printf "%s %s\n" "${C_FAIL}${G_FAIL}${C_RESET}" "${C_DIM}${detail}${C_RESET}" ;;
-    detached)   printf "%s\n" "${C_DIM}detached HEAD, skipped${C_RESET}" ;;
-    noupstream) printf "%s\n" "${C_DIM}no upstream, skipped${C_RESET}" ;;
-    inprogress) printf "%s\n" "${C_WARN}merge/rebase in progress, skipped${C_RESET}" ;;
-    aheadonly)  printf "%s\n" "${C_DIM}${G_UP}${detail} ahead, nothing to pull${C_RESET}" ;;
+    detached)   printf "%s%s\n" "$G_PAD" "${C_DIM}detached HEAD, skipped${C_RESET}" ;;
+    notracking) printf "%s%s\n" "$G_PAD" "${C_WARN}upstream unset (origin/${detail} exists), skipped${C_RESET}" ;;
+    localonly)  printf "%s%s\n" "$G_PAD" "${C_DIM}local-only branch${detail:+ ($detail)}, nothing to pull${C_RESET}" ;;
+    inprogress) printf "%s%s\n" "$G_PAD" "${C_WARN}merge/rebase in progress, skipped${C_RESET}" ;;
+    aheadonly)  printf "%s%s\n" "$G_PAD" "${C_DIM}${G_UP}${detail} ahead, nothing to pull${C_RESET}" ;;
     diverged)
       ahead=${detail%% *}; behind=${detail##* }
-      printf "%s\n" "${C_WARN}diverged ${G_UP}${ahead} ${G_DOWN}${behind}, skipped${C_RESET}"
+      printf "%s%s\n" "$G_PAD" "${C_WARN}diverged ${G_UP}${ahead} ${G_DOWN}${behind}, skipped${C_RESET}"
       ;;
-    dirty)      printf "%s\n" "${C_WARN}dirty (${G_DOWN}${detail} behind), skipped${C_RESET}" ;;
+    dirty)      printf "%s%s\n" "$G_PAD" "${C_WARN}dirty (${G_DOWN}${detail} behind), skipped${C_RESET}" ;;
     current)    printf "%s %s\n" "${C_CURRENT}${G_CURRENT}${C_RESET}" "${C_DIM}up to date${C_RESET}" ;;
     pulled)
       count=${detail%% *}; rest=${detail#* }; old=${rest%% *}; new=${rest##* }
@@ -157,6 +168,6 @@ for r in "${repos[@]}"; do
       printf "%s %s\n" "${C_PULLED}${G_PULLED}${C_RESET}" \
         "${C_DIM}pulled ${count} ${commits} (${old} ${new})${C_RESET}"
       ;;
-    *)          printf "%s\n" "${C_WARN}no result${C_RESET}" ;;
+    *)          printf "%s%s\n" "$G_PAD" "${C_WARN}no result${C_RESET}" ;;
   esac
 done

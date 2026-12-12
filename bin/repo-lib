@@ -6,12 +6,15 @@
 # ---------- shared glyphs/colors: Nerd Font + color on a tty, plain when piped ----------
 if [[ -t 1 ]]; then
   G_REPO=' '   # folder
+  G_PAD='  '       # stands in for a status glyph + its space, so lines with
+                   # no glyph keep their message in the same column
   C_RESET=$'\e[0m'
   C_DIM=$'\e[2m'
   C_NAME=$'\e[1;36m'
   C_WARN=$'\e[33m'
 else
   G_REPO=''
+  G_PAD=''
   C_RESET='' C_DIM='' C_NAME='' C_WARN=''
 fi
 

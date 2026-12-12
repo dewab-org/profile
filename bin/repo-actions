@@ -128,7 +128,7 @@ for r in "${repos[@]}"; do
   remote=$(git -C "$r" remote get-url origin 2>/dev/null) ||
     remote=$(git -C "$r" remote 2>/dev/null | head -n1 | xargs -I{} git -C "$r" remote get-url {} 2>/dev/null) || remote=''
   if [[ -z "$remote" ]]; then
-    printf " %s\n" "${C_DIM}no remote${C_RESET}"
+    printf " %s%s\n" "$G_PAD" "${C_DIM}no remote${C_RESET}"
     continue
   fi
   slug=''
@@ -139,7 +139,7 @@ for r in "${repos[@]}"; do
     http://github.com/*)    slug="${remote#http://github.com/}" ;;
   esac
   if [[ -z "$slug" ]]; then
-    printf " %s\n" "${C_DIM}not github${C_RESET}"
+    printf " %s%s\n" "$G_PAD" "${C_DIM}not github${C_RESET}"
     continue
   fi
   slug="${slug%.git}"; slug="${slug%/}"
@@ -147,11 +147,11 @@ for r in "${repos[@]}"; do
   # Workflows defined in the repo (id <tab> state <tab> name).
   if ! workflows=$(gh api "repos/${slug}/actions/workflows?per_page=100" \
         --jq '.workflows[] | [.id, .state, .name] | @tsv' 2>/dev/null); then
-    printf " %s\n" "${C_WARN}${G_WARN} api error${C_RESET}"
+    printf " %s%s\n" "$G_PAD" "${C_WARN}${G_WARN} api error${C_RESET}"
     continue
   fi
   if [[ -z "$workflows" ]]; then
-    printf " %s\n" "${C_DIM}no actions${C_RESET}"
+    printf " %s%s\n" "$G_PAD" "${C_DIM}no actions${C_RESET}"
     continue
   fi
 

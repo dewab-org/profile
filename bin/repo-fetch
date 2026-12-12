@@ -110,7 +110,7 @@ for r in "${repos[@]}"; do
   IFS=$'\t' read -r kind detail < "$workdir/$i" || true
   i=$(( i + 1 ))
   case "$kind" in
-    none) printf "%s\n" "${C_DIM}no remote${C_RESET}" ;;
+    none) printf "%s%s\n" "$G_PAD" "${C_DIM}no remote${C_RESET}" ;;
     fail) printf "%s %s\n" "${C_FAIL}${G_FAIL}${C_RESET}" "${C_DIM}${detail}${C_RESET}" ;;
     done)
       if (( detail > 0 )); then
@@ -120,6 +120,6 @@ for r in "${repos[@]}"; do
         printf "%s %s\n" "${C_FRESH}${G_FRESH}${C_RESET}" "${C_DIM}up to date${C_RESET}"
       fi
       ;;
-    *) printf "%s\n" "${C_WARN}no result${C_RESET}" ;;
+    *) printf "%s%s\n" "$G_PAD" "${C_WARN}no result${C_RESET}" ;;
   esac
 done
