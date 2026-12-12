@@ -212,6 +212,17 @@
             "darwin": "assh_.*_darwin_{arch}\\.tar\\.gz",
             "linux": "assh_.*_linux_{arch}\\.tar\\.gz"
           }
+        },
+        {
+          "name": "dfx",
+          "provider": "github",
+          "repo": "dewab-org/dfx",
+          "bin": "dfx",
+          "brew": "dewab-org/custom/dfx",
+          "match": {
+            "darwin": "dfx_.*_darwin_{arch}\\.tar\\.gz",
+            "linux": "dfx_.*_linux_{arch}\\.tar\\.gz"
+          }
         }
       ]
     },

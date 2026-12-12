@@ -1,0 +1,97 @@
+# dfx configuration.
+#
+# Every setting below is a default that a command-line flag overrides.
+# Precedence is flags > this file > dfx's built-in defaults.
+#
+# Two exceptions worth knowing:
+#   * -P ignores this file entirely, so that output meant to be parsed does
+#     not depend on anyone's configuration.
+#   * --no-config ignores it for one invocation.
+
+[defaults]
+# Shipped themes: ansi, none, catppuccin-mocha, catppuccin-latte.
+# "ansi" uses the terminal's own 16 colours, so dfx follows your terminal
+# theme instead of overriding it.
+# theme = "ansi"
+theme = 'catppuccin-mocha'
+
+# iec (powers of 1024), si (powers of 1000), or bytes.
+# units = "iec"
+
+# auto, always or never. NO_COLOR is honoured in auto.
+# color = "auto"
+
+# Available: source, type, size, used, avail, use, bar,
+#            inodes, iused, ifree, iuse, mount, flags
+#
+# A bare list replaces the defaults. On the command line, --columns also
+# accepts "+name" to add to the defaults and "-name" to remove, as in
+#   dfx -o +flags
+#   dfx -o -mount,-size
+# columns = ["source", "type", "size", "used", "avail", "use", "bar", "mount"]
+
+# inodes  = false
+# total   = false
+
+# The usage graph in the "bar" column.
+# Styles: blocks, braille, pips, squares, rings, ascii, ascii-dot.
+# braille, pips, squares, rings and the ascii styles use only characters
+# that every terminal draws one cell wide.
+# bar       = true
+bar       = true
+# bar_style = "blocks"
+bar_style = "blocks"
+# bar_width = 10   # counts characters, not terminal cells
+
+# How to measure East-Asian-ambiguous characters (the blocks used by the
+# blocks style) when aligning columns. Some terminals draw
+# them two cells wide, such as iTerm2 with "Ambiguous characters are double
+# width", or CJK locales. auto follows the locale; narrow or wide forces it.
+# ambiguous_width = "auto"
+
+# The table frame: unicode (box-drawing characters) or ascii (+ - |).
+# Unset, it is ascii when ambiguous characters are wide and unicode otherwise,
+# because every box-drawing character is ambiguous and a wide terminal cannot
+# line the unicode frame up.
+# box_style = "unicode"
+
+# On macOS, report an APFS container as one row carrying the container's
+# real usage, rather than one row per volume. Does not apply to -P or --json.
+# collapse = true
+
+[filters]
+# These change which rows appear, not how they look, so they are the settings
+# most likely to surprise later. --all overrides them.
+# all    = false
+# local  = false
+# remote = false
+
+# A "no" prefix excludes a type, as in "noautofs".
+# fstypes = []
+
+# hide, show or only. Covers APFS and ZFS snapshots.
+# snapshots = "hide"
+
+# A filter expression, applied to every run. Same language as --filter:
+# comparisons over the column names, combined with & | ! and parens, with
+# , as a shell-safe synonym for &. Sizes take k/M/G/T/P or Ki/Mi/Gi/Ti/Pi,
+# shares are written 90% or 0.9.
+# expr = "local & use > 10%"
+
+# A custom theme. Colours accept #rrggbb, #rgb, a terminal colour name
+# (red, bright-black, ...), a 256-colour index 0-255, or "default", each
+# optionally prefixed with bold, dim, italic, underline or reverse.
+#
+# Roles: header, dim, track (the unfilled part of the usage bar), and
+# low / mid / high, which colour both the capacity figure and the bar
+# according to the mid_at and high_at thresholds.
+#
+# [theme.mine]
+# header  = "bold #cba6f7"
+# dim     = "#6c7086"
+# track   = "#45475a"
+# low     = "#a6e3a1"
+# mid     = "#f9e2af"
+# high    = "#f38ba8"
+# mid_at  = 0.75
+# high_at = 0.90

@@ -21,6 +21,9 @@ The story behind it, on my blog:
 - **Completion:** Native Zsh completions, Carapace fallback coverage, Bash
   completion compatibility, and fzf-tab.
 - **History and navigation:** Atuin, Zoxide, fzf, fd, and ripgrep.
+- **Disk:** `dfx` aliased over `df`, which reports true per-volume APFS usage
+  on macOS where `statfs(2)` reports container-wide figures for every volume,
+  plus gdu for interactive usage analysis.
 - **Editors:** Vim and Neovim configurations. Neovim includes Catppuccin,
   lualine, Gitsigns, fzf-lua, LSP support, Blink completion, and Conform
   formatting.
@@ -102,7 +105,7 @@ installer does not use `GITHUB_TOKEN` or the GitHub CLI.
 The manifest groups are:
 
 - **general** (default): Starship, Carapace, Atuin, Zoxide, Direnv, ASSH, fzf,
-  ripgrep, fd, eza, bat, vivid, glow, tldr, jless, fx, xh, gdu, jq, and yq
+  ripgrep, fd, eza, bat, vivid, glow, tldr, jless, fx, xh, gdu, dfx, jq, and yq
 - **git** (opt-in): gh, delta, lazygit, and Gitleaks
 - **docker** (opt-in): lazydocker and the docker-compose CLI plugin (skipped
   when Docker Desktop manages it)

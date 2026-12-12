@@ -81,6 +81,11 @@
       "type": "link"
     },
     {
+      "source": "config/dfx",
+      "target": "${XDG_CONFIG_HOME}/dfx",
+      "type": "link"
+    },
+    {
       "source": "config/pandoc",
       "target": "${XDG_CONFIG_HOME}/pandoc",
       "type": "link"
