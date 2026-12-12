@@ -15,6 +15,11 @@
 # theme = "ansi"
 theme = 'catppuccin-mocha'
 
+# airy (no frame, dim uppercase labels), box (the full box-drawing frame),
+# compact (one line per filesystem) or group (sectioned by container/device).
+# airy became the default in v0.4.0; box is the table dfx drew before that.
+layout = "box"
+
 # iec (powers of 1024), si (powers of 1000), or bytes.
 # units = "iec"
 
